@@ -1,0 +1,15 @@
+# Dependencies / tooling (none expected; keep ignored if added later)
+node_modules/
+
+# Editor / OS cruft
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs & coverage
+*.log
+coverage/
+
+# Build output (if a bundler is ever added)
+dist/
