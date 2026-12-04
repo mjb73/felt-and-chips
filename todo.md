@@ -8,16 +8,16 @@
 
 ## Chapter 1 — Project Setup & Architecture Planning
 
-- [ ] Choose tech stack (e.g., HTML/CSS/JS or a framework; browser-based or desktop)
-- [ ] Decide on project structure: folders for game logic, UI, assets, tests, config
-- [ ] Initialize project repository and package/tooling setup (build, lint, format)
-- [ ] Define architecture: separation of pure game-engine logic from UI layer
-- [ ] Write a brief design doc:
-  - [ ] Game state model (deck, hands, pots, players, community cards, phases)
-  - [ ] Data flow between UI and engine
-  - [ ] Difficulty system approach for AI opponents
-- [ ] Choose a card asset source (real playing card designs — SVG/PNG deck with all 52 cards + back design)
-- [ ] Set up version control hygiene (README, .gitignore, basic CONTRIBUTING notes)
+- [x] Choose tech stack (e.g., HTML/CSS/JS or a framework; browser-based or desktop)
+- [x] Decide on project structure: folders for game logic, UI, assets, tests, config
+- [x] Initialize project repository and package/tooling setup (build, lint, format)
+- [x] Define architecture: separation of pure game-engine logic from UI layer
+- [x] Write a brief design doc:
+  - [x] Game state model (deck, hands, pots, players, community cards, phases)
+  - [x] Data flow between UI and engine
+  - [x] Difficulty system approach for AI opponents
+- [x] Choose a card asset source (real playing card designs — SVG/PNG deck with all 52 cards + back design)
+- [x] Set up version control hygiene (README, .gitignore, basic CONTRIBUTING notes)
 
 **Chapter 1 exit criteria:** Repository scaffolded, design doc written, card assets selected/licensed.
 

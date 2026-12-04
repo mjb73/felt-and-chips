@@ -1,0 +1,14 @@
+{
+  "name": "texas-holdem",
+  "version": "0.1.0",
+  "description": "Browser-based single-player Texas Hold'em with AI opponents. Pure-JS engine, no runtime dependencies.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
