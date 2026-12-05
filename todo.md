@@ -25,13 +25,13 @@
 
 ## Chapter 2 — Core Card & Deck Engine
 
-- [ ] Implement card representation (rank, suit)
-- [ ] Implement deck creation and shuffling (Fisher–Yates, seeded RNG for testability)
-- [ ] Implement dealing logic
-- [ ] Write unit tests:
-  - [ ] Deck has exactly 52 unique cards
-  - [ ] Shuffle produces valid permutations
-  - [ ] Seeded RNG reproducibility
+- [x] Implement card representation (rank, suit)
+- [x] Implement deck creation and shuffling (Fisher–Yates, seeded RNG for testability)
+- [x] Implement dealing logic
+- [x] Write unit tests:
+  - [x] Deck has exactly 52 unique cards
+  - [x] Shuffle produces valid permutations
+  - [x] Seeded RNG reproducibility
 
 **Chapter 2 exit criteria:** Deck/draw functions fully tested and stable.
 
@@ -39,13 +39,13 @@
 
 ## Chapter 3 — Hand Evaluation Engine
 
-- [ ] Implement 5-card hand evaluator (all categories: high card → royal flush)
-- [ ] Implement best-5-from-7 evaluation (C(7,5) combinations)
-- [ ] Implement tie-breaking rules (kickers, split pots)
-- [ ] Write extensive unit tests:
-  - [ ] Every hand category with known examples
-  - [ ] Edge cases: kickers, wheel straight (A-2-3-4-5), board play ("board plays")
-  - [ ] Randomized property tests (e.g., compare against brute-force evaluator)
+- [x] Implement 5-card hand evaluator (all categories: high card → royal flush)
+- [x] Implement best-5-from-7 evaluation (C(7,5) combinations)
+- [x] Implement tie-breaking rules (kickers, split pots)
+- [x] Write extensive unit tests:
+  - [x] Every hand category with known examples
+  - [x] Edge cases: kickers, wheel straight (A-2-3-4-5), board play ("board plays")
+  - [x] Randomized property tests (e.g., compare against brute-force evaluator)
 
 **Chapter 3 exit criteria:** Evaluator passes all test suites; 100% category coverage.
 
@@ -53,18 +53,18 @@
 
 ## Chapter 4 — Game Rules & Flow (No UI Yet)
 
-- [ ] Implement Texas Hold'em game state machine:
-  - [ ] Pre-flop, flop, turn, river, showdown phases
-  - [ ] Blinds (small/big) and button rotation
-  - [ ] Betting rounds: check, call, raise, fold; minimum raise rules
-  - [ ] All-in and side-pot calculation
-  - [ ] Hand completion and pot distribution (including splits)
-- [ ] Implement player actions and legal-move validation
-- [ ] Support 2–9 players, configurable stack sizes and blinds
-- [ ] Write integration tests:
-  - [ ] Full simulated hands, random actions, valid outcomes
-  - [ ] Side pot scenarios with multiple all-ins
-  - [ ] Chip conservation invariant tests (no chips created/destroyed)
+- [x] Implement Texas Hold'em game state machine:
+  - [x] Pre-flop, flop, turn, river, showdown phases
+  - [x] Blinds (small/big) and button rotation
+  - [x] Betting rounds: check, call, raise, fold; minimum raise rules
+  - [x] All-in and side-pot calculation
+  - [x] Hand completion and pot distribution (including splits)
+- [x] Implement player actions and legal-move validation
+- [x] Support 2–9 players, configurable stack sizes and blinds
+- [x] Write integration tests:
+  - [x] Full simulated hands, random actions, valid outcomes
+  - [x] Side pot scenarios with multiple all-ins
+  - [x] Chip conservation invariant tests (no chips created/destroyed)
 
 **Chapter 4 exit criteria:** Complete rules engine passes simulation suite; no console-driven bugs.
 
@@ -72,19 +72,19 @@
 
 ## Chapter 5 — AI Opponents & Difficulty Settings
 
-- [ ] Design AI interface: takes game state, returns an action
-- [ ] Implement easy difficulty:
-  - [ ] Random/basic decisions, calls often, ignores bluffing, loose-play style
-- [ ] Implement medium difficulty:
-  - [ ] Hand-strength-based decisions, basic pot odds, occasional bluffs
-- [ ] Implement hard difficulty:
-  - [ ] Pot odds + implied odds, position awareness, aggressive bluffing, exploitative adjustments
-- [ ] Add per-personality flavor (tight/aggressive/loose-passive) if desired
-- [ ] Difficulty must never use hidden information (no peeking at opponents' cards)
-- [ ] Write tests:
-  - [ ] AI never returns illegal moves
-  - [ ] AI decisions respond sensibly to hand strength (spot-check tests)
-- [ ] Allow mixed tables (players at different difficulties)
+- [x] Design AI interface: takes game state, returns an action
+- [x] Implement easy difficulty:
+  - [x] Random/basic decisions, calls often, ignores bluffing, loose-play style
+- [x] Implement medium difficulty:
+  - [x] Hand-strength-based decisions, basic pot odds, occasional bluffs
+- [x] Implement hard difficulty:
+  - [x] Pot odds + implied odds, position awareness, aggressive bluffing, exploitative adjustments
+- [x] Add per-personality flavor (tight/aggressive/loose-passive) if desired
+- [x] Difficulty must never use hidden information (no peeking at opponents' cards)
+- [x] Write tests:
+  - [x] AI never returns illegal moves
+  - [x] AI decisions respond sensibly to hand strength (spot-check tests)
+- [x] Allow mixed tables (players at different difficulties)
 
 **Chapter 5 exit criteria:** Three distinct, legal, beatable AI levels; selection works.
 
@@ -92,14 +92,14 @@
 
 ## Chapter 6 — UI Foundation & Table Layout
 
-- [ ] Build main table screen (oval table, seats, player positions)
-- [ ] Render real playing card designs:
-  - [ ] Card faces (rank + suit, proper pips) for player and community cards
-  - [ ] Card back design for hidden/hole cards
-  - [ ] Deal/flip animations
-- [ ] Responsive layout for different screen sizes
-- [ ] Visual themes (felt color, chips, background)
-- [ ] Accessibility basics (contrast, keyboard focus, screen-reader labels on key controls)
+- [x] Build main table screen (oval table, seats, player positions)
+- [x] Render real playing card designs:
+  - [x] Card faces (rank + suit, proper pips) for player and community cards
+  - [x] Card back design for hidden/hole cards
+  - [x] Deal/flip animations
+- [x] Responsive layout for different screen sizes
+- [x] Visual themes (felt color, chips, background)
+- [x] Accessibility basics (contrast, keyboard focus, screen-reader labels on key controls)
 
 **Chapter 6 exit criteria:** Static table renders correctly with real card artwork.
 
@@ -107,16 +107,16 @@
 
 ## Chapter 7 — Interactive UI: Controls & Game Feedback
 
-- [ ] Implement player controls:
-  - [ ] Bet slider + quick-bet buttons (min, pot, half-pot, all-in)
-  - [ ] Fold / Check / Call / Raise buttons with legal-state highlighting
-- [ ] Show player info: stack sizes, current bet, dealer button, blind indicators
-- [ ] Highlight active player, last aggregator, winner at showdown
-- [ ] Pot display (including side pots), chip animations
-- [ ] Show/hole card handling: private cards visible only to human
-- [ ] Hand history log / last-action indicators
-- [ ] Sound effects and optional mute toggle (chip clinks, card deal, win jingle)
-- [ ] Showdown reveal: flip opponent cards, announce winners and hand names
+- [x] Implement player controls:
+  - [x] Bet slider + quick-bet buttons (min, pot, half-pot, all-in)
+  - [x] Fold / Check / Call / Raise buttons with legal-state highlighting
+- [x] Show player info: stack sizes, current bet, dealer button, blind indicators
+- [x] Highlight active player, last aggregator, winner at showdown
+- [x] Pot display (including side pots), chip animations
+- [x] Show/hole card handling: private cards visible only to human
+- [x] Hand history log / last-action indicators
+- [x] Sound effects and optional mute toggle (chip clinks, card deal, win jingle)
+- [x] Showdown reveal: flip opponent cards, announce winners and hand names
 
 **Chapter 7 exit criteria:** A human can play a full hand entirely through the UI with clear feedback.
 
@@ -124,15 +124,15 @@
 
 ## Chapter 8 — Menus, Settings & Session Flow
 
-- [ ] Main menu: New Game, settings, (optional) stats/help
-- [ ] New game setup screen:
-  - [ ] Select number of AI opponents (2–9)
-  - [ ] Per-seat difficulty selection
-  - [ ] Starting stack and blind levels
-- [ ] In-game settings: sound, speed/animations, card style
-- [ ] Pause/resume, quit-to-menu
-- [ ] Game-over screen with final standings and rematch option
-- [ ] Persist settings (localStorage or equivalent)
+- [x] Main menu: New Game, settings, (optional) stats/help
+- [x] New game setup screen:
+  - [x] Select number of AI opponents (2–9)
+  - [x] Per-seat difficulty selection
+  - [x] Starting stack and blind levels
+- [x] In-game settings: sound, speed/animations, card style
+- [x] Pause/resume, quit-to-menu
+- [x] Game-over screen with final standings and rematch option
+- [x] Persist settings (localStorage or equivalent)
 
 **Chapter 8 exit criteria:** Full session flow works start-to-finish; settings persist.
 
@@ -140,12 +140,12 @@
 
 ## Chapter 9 — Polishing User Interface ("Superb" Pass)
 
-- [ ] Smooth card dealing animations and staggered reveals
-- [ ] Chip movement / pot-sweep animations
-- [ ] Winner celebration effects (subtle, not gaudy)
-- [ ] Timer or thinking indicators (optional bet clock for human)
-- [ ] Tooltips for rules/terms (help panel or "?" overlay)
-- [ ] Error prevention UX: disable illegal actions, confirm all-in clicks
+- [x] Smooth card dealing animations and staggered reveals
+- [x] Chip movement / pot-sweep animations
+- [x] Winner celebration effects (subtle, not gaudy)
+- [x] Timer or thinking indicators (optional bet clock for human)
+- [x] Tooltips for rules/terms (help panel or "?" overlay)
+- [x] Error prevention UX: disable illegal actions, confirm all-in clicks
 - [ ] Consistent typography, spacing, and visual hierarchy audit
 - [ ] Performance pass: no jank during animations/deals (target 60fps)
 - [ ] Cross-browser testing (Chrome, Firefox, Safari; and mobile if responsive)

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" role="img">
+  <defs>
+    <g id="suit-h"><path d="M50 90 C22 66 8 47 8 30 C8 16 18 7 30 7 C39 7 46 12 50 20 C54 12 61 7 70 7 C82 7 92 16 92 30 C92 47 78 66 50 90 Z"/></g>
+  </defs>
+  <rect x="1" y="1" width="98" height="138" rx="9" fill="#fdfdfb" stroke="#c9c9cf" stroke-width="1.5"/>
+  <g fill="#c8102e" color="#c8102e"><text x="13" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="800" text-anchor="middle">A</text><use href="#suit-h" fill="#c8102e" transform="translate(5.5 30.5) scale(0.15)"/><g transform="rotate(180 50 70)"><text x="13" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="800" text-anchor="middle">A</text><use href="#suit-h" fill="#c8102e" transform="translate(5.5 30.5) scale(0.15)"/></g></g>
+  <g color="#c8102e"><use href="#suit-h" fill="#c8102e" transform="translate(23 43) scale(0.54)"/></g>
+</svg>

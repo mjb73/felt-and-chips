@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Felt &amp; Chips — a single-player Texas Hold'em table with AI opponents, three difficulty levels and three table themes." />
+  <meta name="theme-color" content="#171c28" />
+  <title>Felt &amp; Chips — Texas Hold'em</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171c28'/%3E%3Cpath d='M16 7c3 4 7 6 7 10a7 7 0 0 1-14 0c0-4 4-6 7-10z' fill='%23e8c15a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="src/ui/theme.css" />
+</head>
+<body data-theme="classic" data-speed="normal">
+  <a class="skip-link" href="#table">Skip to table</a>
+
+  <header class="app-header">
+    <h1><span class="brand">Felt &amp; Chips</span><span class="brand-sub">Texas Hold'em</span></h1>
+    <div class="header-actions">
+      <div class="theme-picker" role="group" aria-label="Table theme">
+        <button class="swatch swatch-classic" data-theme="classic" aria-pressed="true" aria-label="Classic green felt theme"></button>
+        <button class="swatch swatch-tournament" data-theme="tournament" aria-pressed="false" aria-label="Tournament blue theme"></button>
+        <button class="swatch swatch-midnight" data-theme="midnight" aria-pressed="false" aria-label="Midnight purple theme"></button>
+      </div>
+      <button id="btn-help" class="help-btn" type="button" aria-label="Rules of the game" title="Rules">i</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Main menu / new-game setup (Chapter 8). Contents rendered by src/ui/menu.js -->
+    <section id="screen-menu" class="menu-screen" aria-label="Main menu">
+      <div id="menu-root"></div>
+    </section>
+
+    <!-- Table + controls; hidden until a game starts -->
+    <section id="screen-game" hidden>
+      <div class="game-topbar">
+        <button id="btn-pause" type="button">Pause</button>
+        <button id="btn-settings" type="button">Settings</button>
+        <button id="btn-quit" type="button">Quit to menu</button>
+      </div>
+      <div class="game-layout">
+        <div class="game-main">
+          <div id="table" tabindex="-1"></div>
+          <div id="controls"></div>
+          <div class="game-buttons">
+            <button id="btn-next" type="button">Deal next hand</button>
+          </div>
+        </div>
+        <div class="game-side">
+          <section id="legend" aria-label="Hand rankings"></section>
+          <aside id="history" aria-label="Hand history"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause / settings / game-over overlays render here -->
+    <div id="overlay-root"></div>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

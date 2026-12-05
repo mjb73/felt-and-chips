@@ -13,3 +13,6 @@ coverage/
 
 # Build output (if a bundler is ever added)
 dist/
+
+# Staged copy of the web app embedded into the desktop launcher
+packaging/desktop/web/

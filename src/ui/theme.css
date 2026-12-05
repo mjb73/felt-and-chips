@@ -1,0 +1,1321 @@
+/* ============================================================
+   Texas Hold'em — Chapter 6 UI foundation
+   Themes via CSS custom properties; responsive oval table;
+   deal/flip animations; accessibility basics.
+   ============================================================ */
+
+/* ---------------------------------------------------- fonts */
+
+/* Self-hosted (OFL) so the game has no network dependency. */
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/assets/fonts/chakra-petch-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/chakra-petch-700.woff2') format('woff2');
+}
+
+/* ---------------------------------------------------- themes */
+
+:root,
+[data-theme='classic'] {
+  --bg: radial-gradient(ellipse at 50% 20%, #2b3446 0%, #171c28 70%);
+  --felt: #2f7d4f;
+  --felt-light: #3b9463;
+  --felt-dark: #1f5c39;
+  --rail: #5b3a24;
+  --rail-light: #7a5233;
+  --text: #f4f1e8;
+  --text-dim: #cfd6cf;
+  --accent: #e8c15a;
+  --plate-bg: rgba(12, 18, 14, 0.82);
+  --panel-solid: #141816;
+  --btn-primary: #2f7d4f;
+  --chip-color: #d94f4f;
+}
+
+[data-theme='tournament'] {
+  --bg: radial-gradient(ellipse at 50% 20%, #24344d 0%, #10151f 70%);
+  --felt: #2a5d8f;
+  --felt-light: #35719f;
+  --felt-dark: #1c4066;
+  --rail: #22303f;
+  --rail-light: #33475c;
+  --text: #eef3f8;
+  --text-dim: #c2cdd9;
+  --accent: #f0b429;
+  --plate-bg: rgba(10, 16, 24, 0.82);
+  --panel-solid: #0e141c;
+  --btn-primary: #2a5d8f;
+  --chip-color: #3f7fd9;
+}
+
+[data-theme='midnight'] {
+  --bg: radial-gradient(ellipse at 50% 20%, #241b33 0%, #0e0a16 70%);
+  --felt: #4a3670;
+  --felt-light: #5d4687;
+  --felt-dark: #332450;
+  --rail: #1d1526;
+  --rail-light: #322544;
+  --text: #f1ecfa;
+  --text-dim: #cfc6de;
+  --accent: #e6a1ff;
+  --plate-bg: rgba(16, 10, 26, 0.84);
+  --panel-solid: #160e20;
+  --btn-primary: #5d4687;
+  --chip-color: #a45de0;
+}
+
+/* ---------------------------------------------------- base */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  flex-wrap: wrap;
+}
+
+.app-header h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.7rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.brand {
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.1vw, 1.7rem);
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fbeecb;
+  /* Warm bronze outline + glow, so the cream letters read as a marque
+     rather than plain UI text. */
+  -webkit-text-stroke: 1px #8a672c;
+  paint-order: stroke fill;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.55),
+    0 0 16px rgba(232, 193, 90, 0.38),
+    0 0 2px rgba(232, 193, 90, 0.5);
+}
+
+.brand-sub {
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(0.66rem, 1vw, 0.8rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+  opacity: 0.92;
+}
+
+@media (max-width: 480px) {
+  .brand-sub { display: none; }
+}
+
+.theme-picker {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+/* Swatches and the rules button share one flex group, so they can never
+   overlap however narrow the window gets. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.theme-picker .swatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+}
+
+.theme-picker .swatch[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+.theme-picker .swatch-classic { background: #2f7d4f; }
+.theme-picker .swatch-tournament { background: #2a5d8f; }
+.theme-picker .swatch-midnight { background: #4a3670; }
+
+/* Accessible focus everywhere. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  background: var(--accent);
+  color: #111;
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 8px 0;
+  z-index: 10;
+}
+.skip-link:focus { left: 0; top: 0; }
+
+/* ---------------------------------------------------- table layout */
+
+/* Screens are full-width flex items (without this the centred column in
+   `main` sizes them to max-content and the table collapses to ~270px). */
+#screen-menu,
+#screen-game {
+  width: 100%;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem 1.5rem;
+  gap: 0.8rem;
+}
+
+/* The table is sized by the viewport height, not just its width, so the
+   action panel and the next-hand button stay on screen on laptop displays. */
+:root {
+  --table-max-w: min(100%, 1060px, max(300px, calc((100dvh - 430px) * 16 / 9)));
+}
+
+.table-area {
+  width: var(--table-max-w);
+  margin: 0 auto;
+}
+
+.table {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.felt {
+  position: absolute;
+  inset: 6% 5%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 35%, var(--felt-light) 0%, var(--felt) 55%, var(--felt-dark) 100%);
+  border: clamp(8px, 1.6vw, 18px) solid var(--rail);
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.45),
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 0 4px var(--rail-light);
+}
+
+.table-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 1vw, 12px);
+  z-index: 2;
+}
+
+.pot {
+  font-size: clamp(0.7rem, 1.6vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--accent);
+  padding: 0.15em 0.8em;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pot.visible { opacity: 1; }
+
+.community {
+  display: flex;
+  gap: clamp(3px, 0.7vw, 8px);
+}
+
+.community-slot {
+  width: var(--card-w);
+  height: var(--card-h);
+}
+
+/* ---------------------------------------------------- cards */
+
+:root {
+  --card-w: clamp(30px, 5.2vw, 58px);
+  --card-h: calc(var(--card-w) * 1.4);
+}
+
+.card {
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 600px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+
+.card.face-up .card-inner { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.card-front { transform: rotateY(180deg); }
+
+/* Showdown: lift the five cards that make the winning hand, fade the rest. */
+.card {
+  transition: transform 0.25s ease, opacity 0.3s ease, filter 0.3s ease;
+}
+
+.card.win-card {
+  transform: translateY(-4px);
+}
+
+.card.win-card .card-inner {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8%;
+  box-shadow: 0 0 14px rgba(232, 193, 90, 0.55);
+}
+
+.card.dim-card {
+  opacity: 0.38;
+  filter: saturate(0.55);
+}
+
+/* Deal-in animation: fly from the deck stack, staggered via --deal-delay. */
+@keyframes deal-in {
+  from {
+    transform: translate(var(--deal-x, 0), var(--deal-y, 0)) scale(0.55);
+    opacity: 0.2;
+  }
+  to {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+.card.dealing {
+  animation: deal-in 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  animation-delay: var(--deal-delay, 0ms);
+}
+
+/* ---------------------------------------------------- seats */
+
+.seat {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 3;
+  transition: opacity 0.3s;
+}
+
+.seat.folded { opacity: 0.45; }
+.seat.folded .hole { filter: grayscale(0.8); }
+
+.seat.hero .hole { gap: 6px; }
+
+.hole {
+  display: flex;
+  gap: 3px;
+}
+
+.seat:not(.hero) .hole {
+  --card-w: clamp(22px, 3.6vw, 40px);
+  --card-h: calc(var(--card-w) * 1.4);
+}
+
+.nameplate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--plate-bg);
+  border-radius: 999px;
+  padding: 3px 10px 3px 4px;
+  font-size: clamp(0.62rem, 1.4vw, 0.85rem);
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #1a1a1a;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.plate-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.plate-stack {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hand-name {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 0.9em;
+}
+
+.seat.winner .nameplate {
+  box-shadow: 0 0 0 2px var(--accent), 0 0 14px var(--accent);
+}
+
+.badges { display: inline-flex; gap: 3px; align-items: center; }
+
+.dealer-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-weight: 800;
+  font-size: 0.8em;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.badge.allin {
+  background: var(--chip-color);
+  color: #fff;
+  font-size: 0.65em;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+.seat.active .nameplate {
+  box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.bet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px 1px 3px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  font-size: clamp(0.6rem, 1.3vw, 0.8rem);
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+
+/* An author `display` rule beats the UA [hidden] rule, so hide explicitly. */
+.bet[hidden] { display: none; }
+
+.chip {
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 28%, transparent 29%),
+    repeating-conic-gradient(var(--chip-color) 0 30deg, #fff 30deg 60deg);
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------------------------------------------------- deck stack */
+
+.deck-stack {
+  position: absolute;
+  left: 8%;
+  bottom: 3%;
+  width: calc(var(--card-w) * 0.8);
+  height: calc(var(--card-h) * 0.8);
+  z-index: 1;
+  opacity: 0.9;
+  transform: rotate(8deg);
+}
+
+.deck-stack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.deck-stack img:nth-child(1) { transform: translate(3px, -3px); }
+.deck-stack img:nth-child(2) { transform: translate(1.5px, -1.5px); }
+
+/* ---------------------------------------------------- status */
+
+.table-status {
+  text-align: center;
+  margin: 0 0 0.4rem;
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+}
+
+/* ============================================ Chapter 7 — interactive UI */
+
+/* ---------------------------------------------------- layout */
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.game-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Right rail: legend above the history log. */
+.game-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------- hand legend */
+
+.legend {
+  position: relative;
+  z-index: 20; /* the open list floats above the history below it */
+  flex-shrink: 0;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--plate-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.legend .concertina-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: left;
+  cursor: pointer;
+}
+
+.legend .concertina-toggle:hover { color: var(--text); }
+
+.legend-label { font-weight: 700; }
+
+.concertina-toggle-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-hint {
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.85;
+}
+
+.concertina-chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-135deg); /* expanded: points up */
+  margin-top: 3px;
+  transition: transform 0.18s ease;
+}
+
+.legend.collapsed .concertina-chevron {
+  transform: rotate(45deg); /* closed: points down */
+  margin-top: -1px;
+}
+
+/* The list opens as a dropdown over the rail: the layout does not move, all
+   ten ranks are visible at once, and the page gains no scrollbar. */
+.legend .concertina-body {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  padding: 6px 10px 10px;
+  background: var(--panel-solid);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.legend.collapsed .concertina-body { display: none; }
+
+.legend-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: 1.3rem 1fr;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 6px;
+  border-radius: 6px;
+}
+
+.legend-row:hover { background: rgba(255, 255, 255, 0.06); }
+
+.legend-index {
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.legend-name {
+  font-size: 0.82rem;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concertina-chevron { transition: none; }
+}
+
+.game-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.game-buttons button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 0.45rem 1.1rem;
+  cursor: pointer;
+}
+
+.game-buttons button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+
+.game-buttons button:disabled { opacity: 0.45; cursor: default; }
+
+@media (max-width: 900px) {
+  .game-layout { grid-template-columns: 1fr; }
+
+  /* The rail sits under the table on a phone, so the list opens upward. */
+  .legend .concertina-body {
+    top: auto;
+    bottom: 100%;
+    max-height: min(52vh, 320px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -18px 34px rgba(0, 0, 0, 0.55);
+  }
+  #history { max-height: 260px; }
+}
+
+/* ---------------------------------------------------- action panel */
+
+.action-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--plate-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.action-buttons button,
+.quick-bets button {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.action-buttons button:hover:not(:disabled),
+.quick-bets button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--accent);
+}
+
+.action-buttons button:disabled,
+.quick-bets button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Action hierarchy: Fold is a quiet red, Check/Call is the neutral default,
+   and Bet/Raise is the filled primary — scannable without reading labels. */
+.action-buttons .btn-call:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.action-buttons .btn-fold:not(:disabled) {
+  color: #ffc2c2;
+  border-color: rgba(226, 92, 92, 0.55);
+  background: rgba(150, 40, 40, 0.2);
+}
+
+.action-buttons .btn-fold:not(:disabled):hover {
+  background: rgba(180, 50, 50, 0.32);
+  border-color: rgba(255, 120, 120, 0.7);
+}
+
+.action-buttons .btn-raise:not(:disabled) {
+  color: #fff;
+  font-weight: 700;
+  border-color: var(--btn-primary);
+  background: var(--btn-primary);
+}
+
+.action-buttons .btn-raise:not(:disabled):hover {
+  filter: brightness(1.15);
+}
+
+.action-buttons .btn-raise.confirm {
+  animation: raise-confirm 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes raise-confirm {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.35); }
+}
+
+/* Bet slider row */
+
+.bet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bet-slider {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.bet-slider:disabled { cursor: default; }
+
+/* Exact-size box next to the slider; typing is committed on Enter/blur. */
+.bet-input {
+  width: 6.5ch;
+  padding: 0.3rem 0.35rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--accent);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.bet-input::-webkit-outer-spin-button,
+.bet-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.bet-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.bet-input:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Quick bets */
+
+.quick-bets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.quick-bets button { font-size: 0.82rem; padding: 0.3rem 0.7rem; }
+
+/* Hint + hand strength lines */
+
+.action-hint {
+  margin: 0;
+  min-height: 1.2em;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.action-hint.error { color: #ff8a80; font-weight: 600; }
+
+.hand-strength {
+  margin: 0;
+  min-height: 1.2em;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------- history log */
+
+#history {
+  display: flex;
+  flex-direction: column;
+  max-height: min(72vh, 720px);
+  border-radius: 12px;
+  background: var(--plate-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.history-title {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.history-list {
+  padding: 8px 12px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.83rem;
+  scrollbar-width: thin;
+}
+
+.history-line {
+  color: var(--text-dim);
+  line-height: 1.35;
+}
+
+.history-line.history-street {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.history-line.history-hand-over {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.history-hand {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.18);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.history-hand:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* ---------------------------------------------------- pot & side pots */
+
+.side-pots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.side-pot {
+  display: inline-flex;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(232, 193, 90, 0.45);
+  font-size: clamp(0.6rem, 1.3vw, 0.78rem);
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Pot bump when chips enter the pot */
+
+.pot.pot-bump { animation: pot-bump 0.32s ease; }
+
+@keyframes pot-bump {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* Bet chip pop when a bet grows (scale the chip so the bet's inline
+   translate-based position is preserved during the animation). */
+
+.bet.chip-pop .chip { animation: chip-pop 0.26s ease; }
+
+@keyframes chip-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ---------------------------------------------------- seat badges & highlights */
+
+.badge.blind {
+  font-size: 0.62em;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 999px;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.badge.blind.sb { background: #2f6fb5; }
+.badge.blind.bb { background: #7a4fc0; }
+
+/* Last aggressor: subtle marker while the hand is live */
+
+.seat.aggressor .nameplate {
+  box-shadow: 0 0 0 2px var(--rail-light), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Winner hand name appears under the nameplate at showdown */
+
+.nameplate.shows-hand { flex-wrap: wrap; }
+
+/* ---------------------------------------------------- responsive (ch. 7) */
+
+/* ---------------------------------------------------- responsive */
+
+@media (max-width: 640px) {
+  :root {
+    --table-max-w: min(100%, max(260px, calc((100dvh - 430px) * 4 / 3)));
+  }
+
+  .table { aspect-ratio: 4 / 3; }
+
+  .seat:not(.hero) .hole { --card-w: clamp(18px, 5.5vw, 28px); }
+
+  .nameplate { padding: 2px 7px 2px 3px; }
+
+  .bet-input { width: 5.5ch; min-height: 2.5rem; font-size: 0.85rem; padding: 0.35rem 0.3rem; }
+
+  /* Comfortable thumb targets on phones. */
+  .action-buttons button,
+  .quick-bets button { min-height: 2.5rem; }
+
+  .theme-picker .swatch { width: 2.75rem; height: 2.75rem; }
+
+  .help-btn { width: 2.75rem; height: 2.75rem; }
+  /* Narrow tables put the deck in the very corner, clear of the side seats. */
+  .deck-stack { left: 1%; bottom: 1%; }
+}
+
+/* ---------------------------------------------------- motion & print */
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner, .pot, .seat, .bet { transition: none; }
+  .card.dealing { animation: none; }
+  .pot.pot-bump, .bet.chip-pop .chip { animation: none; }
+  .pot-sweep-chip, .seat.celebrate .nameplate { animation: none; }
+  .action-hint.waiting { animation: none; }
+  .pot-sweep-chip { display: none; }
+}
+
+/* ---------------------------------------------------- Chapter 8: menus & overlays */
+
+.menu-screen { display: flex; justify-content: center; padding: 3rem 1rem; }
+.menu-screen[hidden] { display: none; }
+
+#screen-game[hidden] { display: none; }
+
+.game-topbar {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.game-topbar button {
+  background: rgba(0, 0, 0, 0.3);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+.game-topbar button:hover { background: rgba(0, 0, 0, 0.45); }
+
+.menu-panel,
+.overlay-panel > * {
+  background: var(--panel-solid);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.menu-heading { margin: 0; font-size: 1.5rem; text-align: center; }
+.menu-tagline { margin: 0; text-align: center; opacity: 0.75; }
+
+.menu-btn {
+  background: var(--btn-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.menu-btn:hover { filter: brightness(1.12); }
+
+.field { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.field-label { font-weight: 600; }
+.field select, .field input {
+  background: rgba(0, 0, 0, 0.35);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+}
+.field input[type='number'] { width: 7rem; }
+
+.setup-subheading { margin: 0.5rem 0 0; font-size: 1rem; opacity: 0.85; }
+.setup-difficulties { display: flex; flex-direction: column; gap: 0.4rem; max-height: 240px; overflow-y: auto; }
+.setup-blinds { display: flex; flex-direction: column; gap: 0.5rem; }
+.setup-hint { margin: 0; min-height: 1.2em; font-size: 0.9rem; }
+.setup-hint.error { color: #ff8080; }
+
+.menu-actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+}
+.overlay-panel { display: flex; align-items: center; justify-content: center; }
+
+.settings-panel { display: flex; flex-direction: column; gap: 0.9rem; min-width: 320px; }
+.pause-panel { display: flex; flex-direction: column; gap: 1rem; min-width: 300px; }
+.gameover-panel { display: flex; flex-direction: column; gap: 1rem; min-width: 340px; }
+
+.standings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.standing {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.standing.winner { background: rgba(255, 215, 0, 0.18); font-weight: 700; }
+.standing.hero { outline: 1px solid rgba(255, 255, 255, 0.4); }
+.standing-rank { width: 1.4em; opacity: 0.8; }
+.standing-name { flex: 1; }
+.standing-stack { font-variant-numeric: tabular-nums; opacity: 0.85; }
+
+/* Speed setting scales the deal animation (AI delay is scaled in main.js). */
+body[data-speed='slow'] .card.dealing { animation-duration: 0.9s; }
+body[data-speed='fast'] .card.dealing { animation-duration: 0.25s; }
+body[data-speed='off'] .card.dealing { animation: none; }
+
+/* ============================================ Chapter 9 — polish pass */
+
+/* ---------------------------------------------------- help ("i") button */
+
+.help-btn {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.3);
+  color: inherit;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.help-btn:hover { background: rgba(0, 0, 0, 0.5); border-color: var(--accent); }
+
+/* ---------------------------------------------------- help overlay */
+
+.help-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 560px;
+  width: 100%;
+  max-height: 85vh;
+  min-height: 0;
+}
+
+/* Only the content scrolls; the Close button stays on screen. */
+.help-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 0.6rem;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.help-actions {
+  flex: 0 0 auto;
+  padding-top: 0.2rem;
+}
+
+.help-steps {
+  margin: 0;
+  padding-left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  line-height: 1.45;
+}
+
+.help-objective {
+  margin: 0;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.help-ranks {
+  margin: 0;
+  padding-left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  line-height: 1.4;
+}
+
+.help-ranks .rank-name { color: var(--accent); }
+
+.help-glossary {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 0.9rem;
+  line-height: 1.4;
+}
+
+.help-term {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.help-def {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.92rem;
+}
+
+.btn-help-close { align-self: center; min-width: 8rem; }
+
+@media (max-width: 640px) {
+  .help-glossary { grid-template-columns: 1fr; gap: 0.1rem; }
+  .help-def { margin-bottom: 0.4rem; }
+}
+
+/* ---------------------------------------------------- waiting hint pulse */
+
+.action-hint.waiting { animation: hint-pulse 1.4s ease-in-out infinite; }
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* ---------------------------------------------------- winner celebration */
+
+.seat.celebrate .nameplate {
+  animation: winner-glow 1.1s ease-in-out 2;
+}
+
+@keyframes winner-glow {
+  0%, 100% { box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(0, 0, 0, 0.4); }
+  50% { box-shadow: 0 0 0 3px var(--accent), 0 0 20px var(--accent); }
+}
+
+/* Pot-sweep chips: fly from the pot centre out to the winners. */
+
+.pot-sweep-chip {
+  position: absolute;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: -0.45rem 0 0 -0.45rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 28%, transparent 29%),
+    repeating-conic-gradient(var(--chip-color) 0 30deg, #fff 30deg 60deg);
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 6;
+  animation: chip-fly 0.65s cubic-bezier(0.3, 0.6, 0.4, 1) backwards;
+}
+
+@keyframes chip-fly {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to { transform: translate(var(--fly-x, 0), var(--fly-y, 0)) scale(0.7); opacity: 0.15; }
+}
+
+/* ---------------------------------------------------- all-in confirmation */
+
+.action-buttons button.confirm,
+.btn-quick-allin.armed {
+  background: #b3402f;
+  border-color: #d96a55;
+}
+
+/* ---------------------------------------------------- Chapter 9 motion guards */
+
+@media (prefers-reduced-motion: reduce) {
+  .action-hint.waiting { animation: none; }
+  .seat.celebrate .nameplate { animation: none; }
+  .pot-sweep-chip { display: none; }
+}
+
+/* Speed = off kills every game animation, not just the deal. */
+body[data-speed='off'] .pot.pot-bump,
+body[data-speed='off'] .bet.chip-pop .chip,
+body[data-speed='off'] .seat.celebrate .nameplate,
+body[data-speed='off'] .action-hint.waiting {
+  animation: none;
+}
+body[data-speed='off'] .pot-sweep-chip { display: none; }
+
+/* The rules button matches the swatch touch size on a phone. Declared after
+   the base .help-btn rule and with the header selector so its width wins. */
+@media (max-width: 640px) {
+  .app-header .help-btn { width: 2.75rem; height: 2.75rem; }
+}

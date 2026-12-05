@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" role="img">
+  <defs>
+    <pattern id="crosshatch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#2a4a9e"/>
+      <path d="M0 0 L10 10 M10 0 L0 10" stroke="#4668c4" stroke-width="1.1"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="98" height="138" rx="9" fill="#fdfdfb" stroke="#c9c9cf" stroke-width="1.5"/>
+  <rect x="6" y="6" width="88" height="128" rx="6" fill="url(#crosshatch)" stroke="#f2ead0" stroke-width="2.5"/>
+  <ellipse cx="50" cy="70" rx="24" ry="34" fill="#1d3577" stroke="#e8d9a0" stroke-width="2"/>
+  <polygon points="50,52 54.7,64.2 67.6,64.8 57.6,73.1 60.9,85.6 50,78.6 39.1,85.6 42.4,73.1 32.4,64.8 45.3,64.2"
+    fill="#e8d9a0"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" role="img">
+  <defs>
+    <g id="suit-c"><circle cx="50" cy="26" r="17"/><circle cx="29" cy="55" r="17"/><circle cx="71" cy="55" r="17"/><path d="M43 60 C43 80 39 92 30 97 L70 97 C61 92 57 80 57 60 Z"/></g>
+  </defs>
+  <rect x="1" y="1" width="98" height="138" rx="9" fill="#fdfdfb" stroke="#c9c9cf" stroke-width="1.5"/>
+  <g fill="#22222a" color="#22222a"><text x="13" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="800" text-anchor="middle">J</text><use href="#suit-c" fill="#22222a" transform="translate(5.5 30.5) scale(0.15)"/><g transform="rotate(180 50 70)"><text x="13" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="800" text-anchor="middle">J</text><use href="#suit-c" fill="#22222a" transform="translate(5.5 30.5) scale(0.15)"/></g></g>
+  
+  <g>
+    <rect x="24" y="28" width="52" height="84" rx="5" fill="#f7f2e4" stroke="#22222a" stroke-width="1.6"/>
+    <rect x="28" y="32" width="44" height="76" rx="3" fill="none" stroke="#22222a" stroke-width="0.8"/>
+    <g color="#22222a"><use href="#suit-c" fill="#22222a" transform="translate(30 34) scale(0.12)"/><use href="#suit-c" fill="#22222a" transform="translate(58 34) scale(0.12)"/><use href="#suit-c" fill="#22222a" transform="translate(30 94) scale(0.12) rotate(180 50 50)"/><use href="#suit-c" fill="#22222a" transform="translate(58 94) scale(0.12) rotate(180 50 50)"/></g>
+    <text x="50" y="85" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" text-anchor="middle" fill="#22222a">J</text>
+  </g>
+</svg>
