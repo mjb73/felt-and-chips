@@ -95,5 +95,6 @@ polish (123 unit tests). The audit report and its fix status live in
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The card artwork is original; the bundled
-Chakra Petch font is OFL (see `assets/fonts/CREDITS.md`).
+MIT — see [LICENSE](LICENSE). The card artwork is original to this project; the
+bundled Chakra Petch font is licensed under the SIL Open Font License 1.1 (see
+`assets/fonts/CREDITS.md`).
