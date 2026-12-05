@@ -83,15 +83,23 @@ Unidirectional, command/query style — the UI never mutates state directly:
 
 ## 5. Difficulty system (AI opponents)
 
-Three levels, implemented as strategy parameter sets over the same decision skeleton
-(estimate hand strength → compare to pot odds → choose fold/check/call/raise):
+Three levels over the same decision skeleton (estimate equity → compare to the
+price of continuing → choose fold/check/call/raise). Difficulty changes only the
+*quality of the equity estimate* and *discipline*, never the rules:
 
-- **Easy:** near-random legal actions; calls too often; never bluffs; no pot-odds math.
-- **Medium:** hand-strength thresholds; basic pot-odds call/fold decision; occasional
-  bluff on later streets.
-- **Hard:** pot odds + implied odds; position awareness (acts last more often);
-  aggressive/creditable bluffing; exploitative tweaks vs. loose or tight tendencies;
-  bet sizing that varies with hand strength.
+- **Easy:** equity from a tiny Monte-Carlo sample (noisy), calls far wider than pot
+  odds justify (call margin -0.18), raises on hunches, ~18% random legal actions.
+- **Medium:** ~80-sample equity, pays the right price with a small margin (+0.05),
+  mild discount when facing aggression, occasional bluff, ~4% mistakes.
+- **Hard:** ~160-sample equity, tight price discipline (+0.015), discounts its
+  equity by how much pressure it faces (ranges narrow with aggression), position
+  aware (button acts last), value-bets thinner than medium, bluffs at a balanced
+  frequency, sizes raises by pot fraction, no random mistakes.
+
+Measured with `scripts/bench-ai.mjs` (heads-up, 1000-credit stacks, 5/10 blinds,
+1200 hands): hard beats easy by ~+66 credits/hand, medium beats easy by ~+44, and
+hard beats medium by ~+12. Three hard seats vs one easy seat leave the easy seat
+around -43 to -64 credits/hand.
 
 Constraints:
 

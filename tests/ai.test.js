@@ -195,6 +195,59 @@ describe('AI never returns illegal moves', () => {
   });
 });
 
+describe('Equity estimation', () => {
+  function view(hole, community = [], opponentsLive = 1) {
+    return {
+      phase: community.length ? 'flop' : 'preflop',
+      community,
+      bigBlind: 10,
+      currentBet: 0,
+      pot: 30,
+      myId: 0,
+      myHole: hole,
+      myStack: 1000,
+      myBet: 0,
+      opponentsLive,
+      seats: [
+        { id: 0, stack: 1000, bet: 0, totalCommitted: 0, folded: false, allIn: false, positionOffset: 0 },
+        { id: 1, stack: 1000, bet: 0, totalCommitted: 0, folded: false, allIn: false, positionOffset: 1 },
+      ],
+    };
+  }
+
+  test('hard estimates preflop equity close to the true heads-up numbers', () => {
+    const aa = createAi({ difficulty: 'hard', seed: 11 }).equity(view([h(14, 's'), h(14, 'h')]));
+    const sevenTwo = createAi({ difficulty: 'hard', seed: 11 }).equity(view([h(7, 'h'), h(2, 'd')]));
+    // AA vs a random hand wins ~85%, 72o wins ~35%.
+    assert.ok(aa > 0.78 && aa < 0.93, `AA equity out of range: ${aa}`);
+    assert.ok(sevenTwo > 0.25 && sevenTwo < 0.45, `72o equity out of range: ${sevenTwo}`);
+  });
+
+  test('hard sees a made flush as a near-lock', () => {
+    const ai = createAi({ difficulty: 'hard', seed: 3 });
+    const eq = ai.equity(
+      view([h(14, 's'), h(13, 's')], [h(2, 's'), h(5, 's'), h(9, 's'), h(10, 'd'), h(3, 'c')])
+    );
+    assert.ok(eq > 0.9, `made flush equity too low: ${eq}`);
+  });
+
+  test('more samples means a more reliable estimate (easy noisier than hard)', () => {
+    const spot = view([h(13, 'c'), h(11, 'd')], [h(9, 'h'), h(6, 's'), h(2, 'c')]);
+    const spread = (difficulty) => {
+      const values = Array.from({ length: 25 }, (_, i) =>
+        createAi({ difficulty, seed: 500 + i }).equity(spot)
+      );
+      const mean = values.reduce((a, b) => a + b, 0) / values.length;
+      const sd = Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length);
+      return { mean, sd };
+    };
+    const easy = spread('easy');
+    const hard = spread('hard');
+    assert.ok(hard.sd < easy.sd, `hard should be steadier: easy.sd=${easy.sd}, hard.sd=${hard.sd}`);
+    assert.ok(Math.abs(hard.mean - easy.mean) < 0.12, 'estimates should agree on average');
+  });
+});
+
 describe('AI decisions respond to hand strength', () => {
   /**
    * 3 players, dealer=0 so the hero (button) acts first preflop facing the
