@@ -4,6 +4,8 @@ A browser-based single-player Texas Hold'em game against 1–8 AI opponents with
 three difficulty levels. Pure-JS game engine (no dependencies, fully
 unit-testable), separated from the rendering layer.
 
+**Repo:** [github.com/mjb73/felt-and-chips](https://github.com/mjb73/felt-and-chips) (public)
+
 ![Felt & Chips at the flop](docs/screenshot.png)
 
 ## Download
@@ -98,3 +100,12 @@ polish (123 unit tests). The audit report and its fix status live in
 MIT — see [LICENSE](LICENSE). The card artwork is original to this project; the
 bundled Chakra Petch font is licensed under the SIL Open Font License 1.1 (see
 `assets/fonts/CREDITS.md`).
+
+## Backup
+
+**Last backup:** 2026-12-14 07:14 (hourly) · 2026-12-13 20:25 (48 h) · 2026-12-07 16:44 (weekly) · 2026-12-05 17:21 (GitHub)
+
+- Mirrored off-machine hourly to `mjb_server@oldmacmini:/home/mjb_server/backups/python-project-backups/texas holdem/` — venvs, `.git`, `__pycache__` and logs excluded; full copies land in `python-project-backup-48H/` and `python-project-backup-weekly/` beside it
+- Second copy pulled hourly by oldmacmini's own Backup Sync to `/mnt/storage/python project backups/texas holdem/`, with its own 48 h and weekly full copies
+- Source tree `~/personal-files/python-projects/texas holdem`
+- Code is in the GitHub repo `mjb73/felt-and-chips`, last pushed 2026-12-05 17:21 by the weekly git-push job
