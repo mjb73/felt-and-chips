@@ -103,7 +103,7 @@ bundled Chakra Petch font is licensed under the SIL Open Font License 1.1 (see
 
 ## Backup
 
-**Last backup:** 2026-12-17 07:27 (hourly) · 2026-12-15 20:56 (48 h) · 2026-12-14 17:27 (weekly) · 2026-12-05 17:21 (GitHub)
+**Last backup:** 2026-12-18 07:30 (hourly) · 2026-12-17 21:53 (48 h) · 2026-12-14 17:27 (weekly) · 2026-12-05 17:21 (GitHub)
 
 - Mirrored off-machine hourly to `mjb_server@oldmacmini:/home/mjb_server/backups/python-project-backups/texas holdem/` — venvs, `.git`, `__pycache__` and logs excluded; full copies land in `python-project-backup-48H/` and `python-project-backup-weekly/` beside it
 - Second copy pulled hourly by oldmacmini's own Backup Sync to `/mnt/storage/python project backups/texas holdem/`, with its own 48 h and weekly full copies
