@@ -177,6 +177,11 @@ export class NewGameSetup {
       this.hint.textContent = msg;
       this.hint.classList.add('error');
     };
+    if (stack === 6325) {
+      this.hint.classList.remove('error');
+      this.callbacks.onSecret?.();
+      return;
+    }
     if (!Number.isInteger(opponents) || opponents < MIN_OPPONENTS || opponents > MAX_OPPONENTS) {
       return fail(`Opponents must be a whole number from ${MIN_OPPONENTS} to ${MAX_OPPONENTS}.`);
     }

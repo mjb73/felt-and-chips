@@ -183,12 +183,24 @@ function showMainMenu() {
   });
 }
 
+function launchSecretGame() {
+  fetch('/api/secret', { method: 'POST' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('unavailable'))))
+    .then((data) => {
+      if (data && data.url) window.location.href = data.url;
+    })
+    .catch(() => {
+      // Hidden trigger: fail silently into the normal setup screen.
+    });
+}
+
 function showSetup() {
   showScreen('menu');
   new NewGameSetup(
     menuRoot,
     {
       onStart: (setup) => startGame(setup),
+      onSecret: launchSecretGame,
       onBack: showMainMenu,
     },
     settings
