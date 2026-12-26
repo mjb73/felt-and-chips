@@ -5,7 +5,7 @@ Binds 0.0.0.0 (the launcher and the tablet reach this host over the tailnet)
 and disables caching, so an edit to a module is picked up on a normal reload
 instead of being served from the browser's heuristic cache.
 
-POST /api/secret starts the hidden Strip Hold'em server (port 7889) if it is
+POST /api/secret starts the hidden Strip Hold'em server (port 7928) if it is
 not already running and returns its URL.
 """
 
@@ -20,7 +20,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SECRET_DIR = os.path.join(os.path.dirname(ROOT), "strip-holdem")
-SECRET_PORT = 7889
+SECRET_PORT = 7928
 SECRET_LOG = "/tmp/launcher-strip-holdem.log"
 
 
